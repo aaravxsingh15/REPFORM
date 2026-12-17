@@ -6,6 +6,8 @@ A fast, private, offline-first strength training tracker. Free, no ads, no accou
 - **Android:** Capacitor 9 wrapper (`android/`), with native haptics and rest-timer notifications.
 - **Data:** IndexedDB via Dexie (local, versioned schema). Optional Supabase cloud sync with row-level security.
 
+**Live:** https://repform-three.vercel.app · **Download:** https://repform-three.vercel.app/download
+
 ## Quick start
 
 Requires Node 22+.

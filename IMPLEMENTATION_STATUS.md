@@ -25,7 +25,7 @@ _Last updated: 2026-12-17 · v0.1.0 · branch `claude/lucid-noether-jswzig`_
 
 ## Pending / blocked
 - **Keystore custody:** the release key was generated in the build container and handed to the owner. Back it up, and add it as GitHub secrets for CI builds. It is not in the repository.
-- **Vercel deployment:** needs your Vercel account connected to the repo, and `VITE_PUBLIC_APP_URL`.
+- **Vercel deployment:** live at https://repform-three.vercel.app (download page: https://repform-three.vercel.app/download). Deployed with the Vercel CLI, not connected to Git, so redeploy with `npx vercel deploy --prod` after changes, or connect the repo in the Vercel dashboard.
 - **Supabase:** needs a project URL and anon key, plus running the migration and RLS test.
 - **Device testing:** no emulator in this environment.
 - **Human review:** programs (qualified coach), legal drafts (lawyer).
@@ -42,6 +42,6 @@ None.
 
 ## Next steps
 1. Back up the release keystore and add the GitHub secrets.
-2. Deploy to Vercel with env vars, then verify `/download` on a phone.
+2. Open https://repform-three.vercel.app/download on a real Android phone and an iPhone and install from there.
 3. Install the APK on a real Android device; verify the timer notification, haptics and back button.
 4. Optional: configure Supabase and run the RLS tests.
