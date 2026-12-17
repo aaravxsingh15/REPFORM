@@ -9,7 +9,7 @@ import TrendChart from '../components/TrendChart';
 import { useSettings } from '../hooks';
 import { inRange, monthly, muscleSets, prTimeline, rangeStart, weekly, type Range } from '../lib/analytics';
 import { epley, isWorking, workoutStats } from '../lib/calc';
-import { fmtDurationLong, fmtNum, toDisplay } from '../lib/units';
+import { fmtCompact, fmtDurationLong, fmtNum, toDisplay } from '../lib/units';
 import { localDate } from '../lib/id';
 import { MUSCLE_LABEL } from '../data/exercises';
 import { RECORD_LABEL } from '../lib/records';
@@ -131,10 +131,10 @@ function BarSeries({ data, dataKey, label, monthly: mo }: { data: Record<string,
   return (
     <div className="h-52 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+        <BarChart data={data} margin={{ top: 8, right: 8, left: -6, bottom: 0 }}>
           <CartesianGrid stroke="var(--line)" vertical={false} />
           <XAxis dataKey="date" tickFormatter={(d) => new Date(d).toLocaleDateString(undefined, mo ? { month: 'short' } : { month: 'short', day: 'numeric' })} tick={{ fill: 'var(--muted)', fontSize: 11 }} stroke="var(--line)" minTickGap={16} />
-          <YAxis tick={{ fill: 'var(--muted)', fontSize: 11 }} stroke="var(--line)" width={48} allowDecimals={false} />
+          <YAxis tick={{ fill: 'var(--muted)', fontSize: 11 }} stroke="var(--line)" width={52} allowDecimals={false} tickFormatter={(v) => fmtCompact(Number(v))} />
           <Tooltip cursor={{ fill: 'var(--elevated)' }} contentStyle={{ background: 'var(--elevated)', border: '1px solid var(--line)', borderRadius: 12, color: 'var(--text)' }} labelFormatter={(d) => (mo ? new Date(Number(d)).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : `Week of ${new Date(Number(d)).toLocaleDateString()}`)} formatter={(v) => [fmtNum(Number(v), 0), label]} />
           <Bar dataKey={dataKey} fill="var(--accent)" radius={[6, 6, 0, 0]} isAnimationActive={false} />
         </BarChart>

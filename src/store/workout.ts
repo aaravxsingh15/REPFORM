@@ -10,7 +10,8 @@ export function remainingMs(t: ActiveDraft['timer'], now = Date.now()): number {
   if (!t) return 0;
   if (t.pausedRemainingMs != null) return t.pausedRemainingMs;
   if (t.endsAt == null) return 0;
-  return Math.max(0, t.endsAt - now);
+  // Clamp to the configured duration so a slightly stale render clock never shows more than the rest length.
+  return Math.min(Math.max(0, t.endsAt - now), Math.max(0, t.durationSec) * 1000);
 }
 
 export function elapsedSec(d: ActiveDraft, now = Date.now()): number {

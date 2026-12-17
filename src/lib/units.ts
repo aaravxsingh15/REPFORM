@@ -57,3 +57,6 @@ export function fmtDistance(m: number | undefined, unit: 'km' | 'mi'): string {
   if (m == null) return '–';
   return unit === 'km' ? `${fmtNum(m / 1000, 2)} km` : `${fmtNum(m / 1609.344, 2)} mi`;
 }
+
+const compactFmt = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
+export const fmtCompact = (n: number) => compactFmt.format(n);

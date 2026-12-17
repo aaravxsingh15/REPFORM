@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">REPFORM</string>
+    <string name="title_activity_main">REPFORM</string>
+    <string name="package_name">com.repform.app</string>
+    <string name="custom_url_scheme">com.repform.app</string>
+</resources>
