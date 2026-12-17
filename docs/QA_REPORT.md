@@ -41,7 +41,7 @@ Bundle: main JS 574 kB (180 kB gzip); charts lazy chunk 419 kB (118 kB gzip); PW
 ## Android
 - Debug APK and debug AAB **built successfully in this environment** (AGP 9.4.1, SDK 36). The APK manifest was verified with `aapt2`: package `com.repform.app`, versionName 0.1.0, targetSdk 36, expected permissions.
 - **Not tested on a physical device or emulator** (no KVM in this environment). Native haptics, notifications and the back button are implemented but unverified on device.
-- Signed release APK/AAB: build configuration complete; requires your keystore (see ANDROID_RELEASE.md).
+- **Signed release APK** (4.2 MB) and **AAB** built; signatures verified (`apksigner verify`: v2 scheme true; `jarsigner -verify`: verified). The `/download` page detects the hosted APK and shows the download button (checked in a browser).
 
 ## Manual review
 Screenshots of Home, Active Workout, Progress and Routines were inspected at 2× DPR. Issues found and fixed: clipped chart axis labels, a rest timer showing 2:01 for a 2:00 rest, segmented-control accessible names.

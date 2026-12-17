@@ -1,7 +1,7 @@
 # Known limitations (v0.1.0)
 
 1. **No device testing yet.** The Android build compiles, but it has not been run on a phone or emulator.
-2. **Release signing needs your key.** The public APK must be built with your release keystore. A debug-signed APK cannot be updated by a release-signed one without uninstalling (losing local data unless backed up).
+2. **Keystore custody.** The release key was generated in the build environment and handed to the owner. Every future APK must be signed with this same key, or users must uninstall (losing local data unless backed up).
 3. **Background rest alerts on the web.** Browsers (especially iOS Safari) may suspend timers and sound in the background. The timer is always correct when you return. Use the Android app for reliable alerts.
 4. **iOS native app not available.** iPhone users use the PWA; a native build needs a Mac and an Apple Developer account.
 5. **Local storage can be erased** by clearing browser data, private browsing or uninstalling. The app requests persistent storage and recommends regular backups.
